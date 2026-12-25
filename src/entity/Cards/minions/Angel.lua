@@ -3,14 +3,15 @@ local minion = require 'entity.minion'
 local angel = minion:extend()
 
 function angel:init(o)
-    minion.init(self,o)
     o = o or {}
-
+    o.descriptionText = "Summon a minion with 2 health. Whenever you play a block card, gain 1 additional block."
+    minion.init(self,o)
 
     self.title = "Summon Angel"
     self.targets = false
     self.tag = self.tagList.Minion
     self.health = 2
+    
 
     self.effectTags = {}
     table.insert(self.effectTags,self.effectTagList.effect)

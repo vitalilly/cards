@@ -4,16 +4,17 @@ local fortify = card:extend()
 local assetmanager = require 'core.assetmanager'
 
 function fortify:init(o)
-    card.init(self,o)
     o = o or {}
+    o.descriptionText = "Block for 3."
+    card.init(self,o)
 
     self.title = "Fortify"
-    self.targets = true
+    self.targets = false
     self.tag = self.tagList.Defend
     self.image = assetmanager:getCardArt("Fortify")
 end
 
-function fortify:playTarget(target) --Block for 3
+function fortify:play() --Block for 3
     self:block(3)
 end
 

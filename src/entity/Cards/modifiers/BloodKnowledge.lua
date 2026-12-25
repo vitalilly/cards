@@ -4,6 +4,7 @@ local BloodKnowledge = card:extend()
 
 function BloodKnowledge:init(o)
     card.init(self,o)
+    o.descriptionText = "Draw a card for each player you attacked last turn."
     o = o or {}
     
     self.title = "Blood Knowledge"

@@ -14,7 +14,7 @@ function description:init(o)
 
     self.text = o.text or "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
     self.labels = self:createLines()
-    self.startY = o.startY or 200
+    self.Y = o.Y or 200
     self:setLabelPos()
 
 end
@@ -29,7 +29,7 @@ function description:createLines()
     local spaceDex
 
     while true do
-        if #self.text < currentIndex + charactersPerLine then
+        if #self.text < currentIndex + charactersPerLine then --if the remaining text is less than the number of characters per line then we can just add the rest of the text to the last label and return the output
             subString = string.sub(self.text,currentIndex,#self.text)
             aLabel = label:new({text = subString})
             table.insert(output,aLabel)
@@ -50,8 +50,8 @@ function description:createLines()
     end
 end
 
-function description:setLabelPos()
-    local currentYoffSet = self.startY
+function description:setLabelPos() -- Make the lines appropriate vertical spacing and center alignment
+    local currentYoffSet = self.Y
 
     for _, v in ipairs(self.labels) do
         v.y = currentYoffSet
@@ -61,9 +61,10 @@ function description:setLabelPos()
     end
 end
 
-function description:draw()
+function description:draw(offset)
+    offset = offset or 0
     for _, v in ipairs(self.labels) do
-        v:draw()
+        v:drawAt(v.x, v.y + offset)
     end
 end
 

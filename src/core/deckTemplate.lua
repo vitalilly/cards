@@ -11,15 +11,15 @@ end
 function deckTemplate:Balanced(owner)
     local returnDeck = deck:new()
 
-    for i = 1,5 do
+    for i = 1,10 do
         returnDeck:addCard(cardBinder:getCard("Slash",owner))
     end
 
-    for i = 1, 5 do
+    for i = 1, 10 do
         returnDeck:addCard(cardBinder:getCard("Fortify",owner))
     end
 
-    for i = 1, 5 do
+    for i = 1, 10 do
         returnDeck:addCard(cardBinder:getCard("Angel",owner))
     end
 

@@ -4,6 +4,7 @@ local bloodFrenzy = card:extend()
 
 function bloodFrenzy:init(o)
     o = o or {}
+    o.descriptionText = "Deal 2 damage to a target player. Gain 2 additional damage until end of turn."
     card.init(self,o)
 
     self.title = "Blood Frenzy"

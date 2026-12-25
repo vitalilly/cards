@@ -3,9 +3,9 @@ local minion = require 'entity.minion'
 local follower = minion:extend()
 
 function follower:init(o)
-    minion.init(self,o)
     o = o or {}
-
+    o.descriptionText = "Summon a minion with 1 health. Play an additional card each turn after this one."
+    minion.init(self,o)
 
     self.title = "Summon Follower"
     self.targets = false

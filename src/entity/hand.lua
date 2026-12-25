@@ -17,7 +17,6 @@ function hand:init(o)
     self.idealPositions = o.idealPositions or self:getIdealPositions() --stores the ideal positions of the cards in the hand
     self.hitboxes = o.hitboxes or self:gethitboxes() --stores the hitboxes of the cards in the hand
     self.player = o.player or {} --Reference to the player who owns this hand.
-    self.description = description:new()
 
     self.leftPosition = o.leftPosition or 0 --Defines the boundaries between the left and right of the hand for empty
     self.spacing = o.spacing or 0
@@ -86,11 +85,8 @@ function hand:discardHand() --Put the entire hand into the discard pile
 end
 
 function hand:draw() --Draw the cards in the hand
-    for i, v in ipairs(self.cards) do
-        v:draw()
-    end
-
-    self.description:draw()
+    self:drawCardArt()
+    self:drawDescription()
 end
 
 function hand:update(dt) --Update to be used whenever the number of cards in hand changes
@@ -99,6 +95,21 @@ function hand:update(dt) --Update to be used whenever the number of cards in han
 
     self:selectionBehavior(mouseX,mouseY)
     self:moveToIdeal(mouseX,mouseY)
+end
+
+function hand:drawCardArt() --Draw a single card from the deck
+    for i, v in ipairs(self.cards) do
+        v:draw()
+    end
+end
+
+function hand:drawDescription() --Draw the description of a card
+    for _, v in ipairs(self.cards) do
+        if v.selected then
+            v.descriptionObj:draw()
+            return
+        end
+    end
 end
 
 function hand:moveToIdeal(mouseX,mouseY)

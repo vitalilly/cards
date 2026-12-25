@@ -4,7 +4,7 @@ local card = Entity:extend()
 
 local config = require 'conf'
 local assetManager = require 'core.assetmanager'
-
+local description = require 'entity.description'
 local defaultX = -config.cardWidth - 20
 local defaultY = config.gameh - config.cardHeight
 
@@ -14,7 +14,7 @@ function card:init(o) --Intitialise an instance of the card class
 
     self.title = o.title or ""
     self.image = o.image or assetManager:getCardArt("Placeholder")
-    self.textDescription = o.textDescription or ""
+    self.descriptionText = o.descriptionText or "No Description Available"
     self.player = o.player or {} --Descirbes the player to whom this card belongs to.
     self.targets = o.targets or false --Describes whether or not this card needs a target to work
     self.tag = o.tag or 0 --Describes what category this card falls into
@@ -24,6 +24,8 @@ function card:init(o) --Intitialise an instance of the card class
     self.selected = o.selected or false --The card is being hovered over
     self.grabbed = o.grabbed or false --The card is being grabbed
     self.entered = o.entered or false --The card has been placed in the hand correctly
+
+    self.descriptionObj = description:new({text = self.descriptionText}) -- Empty description object that EACH CARD MUST INSTATIATE 
 end
 
 function card.tagEnum()

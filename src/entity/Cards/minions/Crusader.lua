@@ -3,15 +3,15 @@ local minion = require 'entity.minion'
 local crusader = minion:extend()
 
 function crusader:init(o)
-    minion.init(self,o)
     o = o or {}
-
+    o.descriptionText = "Summon a minion with 3 health. Whenever you play an attack card, gain 1 additional damage."
+    minion.init(self,o)
 
     self.title = "Summon Crusader"
     self.targets = false
     self.tag = self.tagList.Minion
     self.health = 2
-    
+
     self.effectTags = {}
     table.insert(self.effectTags,self.effectTagList.effect)
 end

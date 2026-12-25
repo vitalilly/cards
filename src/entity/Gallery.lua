@@ -83,6 +83,10 @@ function gallery:draw()
     self.book[self.selectedPage]:draw()
 end
 
+function gallery:update(dt)
+    self.book[self.selectedPage]:update(dt)
+end
+
 function gallery:makeRightRotate()
     local localW,localH = 16,30
     local localX,localY = conf.windoww - (localW * 2),conf.windowh/2 - localH

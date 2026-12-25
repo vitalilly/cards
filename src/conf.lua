@@ -7,6 +7,8 @@ config.windowh = 720
 
 config.cardHeight = 45
 config.cardWidth = 100
+config.minionHeight = 45
+config.minionWidth = 50
 
 config.globalPalette = 3 -- [1-4]
 

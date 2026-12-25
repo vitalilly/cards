@@ -3,8 +3,9 @@ local minion = require 'entity.minion'
 local monastery = minion:extend()
 
 function monastery:init(o)
-    minion.init(self,o)
     o = o or {}
+    o.descriptionText = "Summon a minion with 2 health. Draw an additional card each turn after this one."
+    minion.init(self,o)
 
     self.targets = false
     self.tag = self.tagList.Minion

@@ -5,6 +5,7 @@ local assetManager = require 'core.assetmanager'
 
 function slash:init(o)
     o = o or {}
+    o.descriptionText = "Deal 4 damage to a target player."
     card.init(self,o)
 
     self.title = "Slash"
