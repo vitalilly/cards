@@ -1,28 +1,27 @@
 local Card = require 'entity.card'
 local assetmanager = require 'core.assetmanager'
 local label = require 'entity.label'
+local description = require 'entity.description'
 
 local maxMinions = 5
 local minion = Card:extend()
 
 function minion:init(o) --Intitialise an instance of the card class
-    Card.init(self,o)
     o = o or {} --Give a blank table if no object is given
+    Card.init(self,o)
 
     self.health = o.health or 0
     self.minionArt = o.minionArt or assetmanager.minionArt["Placeholder"]
-    self.image = o.image or assetmanager:getCardArt("MinionPlaceholder")
-    self.effectTagList = self.effectEnum()
-    self.effectTags = {}
+    self.image = o.image or assetmanager:getCardArt("MinionPlaceholder") --TODO Redundant should be removed but helps to have different placeholder art for now
 
     self.label = label:new({text = self.health})
+
+    self.minionText = description:new({text = o.descriptionText or "No Description Available"})
 
     table.insert(self.effectTags,self.effectTagList.None) --Default to no effect
 end
 
-function minion.effectEnum()
-    return {None = 0, SOT = 1 , effect = 2, EOT = 3}
-end
+
 
 function minion.contains(table,elements)
     for i = 1, #table, 1 do
@@ -43,23 +42,7 @@ function minion:minionPlay()
         return
     end
     table.insert(self.player.minions,self)
-
-    if self.contains(self.effectTags,self.effectTagList.None) then
-        return --No effect to add to the player
-    end
-
-    if self.contains(self.effectTags,self.effectTagList.SOT) then
-        table.insert(self.player.effectsSOT,self)
-    end
-
-    if self.contains(self.effectTags,self.effectTagList.effect) then
-        table.insert(self.player.effects,self)
-    end
-
-    if self.contains(self.effectTags,self.effectTagList.EOT) then
-        table.insert(self.player.effectsEOT,self)
-    end
-
+    self:assignEffectsSelf()
 end
 
 function minion:TakeTheHit(damage)
@@ -79,23 +62,7 @@ end
 
 function minion:minionDeath()
     self:removeFrom(self.player.minions)
-
-    if self.contains(self.effectTags,self.effectTagList.None) then
-        return --No effect to add to the player
-    end
-
-    if self.contains(self.effectTags,self.effectTagList.SOT) then
-        self:removeFrom(self.player.effectsSOT)
-    end
-
-    if self.contains(self.effectTags,self.effectTagList.effect) then
-        self:removeFrom(self.player.effects)
-    end
-
-    if self.contains(self.effectTags,self.effectTagList.EOT) then
-        self:removeFrom(self.player.effectsEOT)
-    end
-
+    self:eliminateEffectsSelf()
 end
 
 function minion:drawMinion(x,y)

@@ -4,18 +4,20 @@ local BloodKnowledge = card:extend()
 
 function BloodKnowledge:init(o)
     card.init(self,o)
-    o.descriptionText = "Draw a card for each player you attacked last turn."
+    o.descriptionText = "At the start of each turn, draw a card for each player you attacked last turn."
+    o.effectText = "Increments when unique players are attacked."
+    o.SOTText = "Draw a card for each player you attacked last turn."
     o = o or {}
     
     self.title = "Blood Knowledge"
     self.targets = false
     self.tag = self.tagList.Modifier
+    self.effectTags = {self.effectTagList.effect,self.effectTagList.SOT}
     self.playersAttacked = {}
 end
 
 function BloodKnowledge:play()
-    table.insert(self.player.effects,self)
-    table.insert(self.player.effectsSOT,self)
+    self:assignEffectsSelf()
 end
 
 function BloodKnowledge:effect(tuple) --Add to a list of players attacked

@@ -32,6 +32,7 @@ function cardPlayer:init(o) --Intitialise an instance of the card class
     self.allSourcesOfDamage = o.allSourcesOfDamage or {} --Table that will store all opponents damage against this player. We will then take the largest value in this table as the pending damage
     self.currentBlock = 0 --Damage that will be prevented 
     self.effectsSOT = o.effectsSOT or {} --All start of turn effects stored as a table
+    self.effects = o.effects or {} --Table listing all effects. Effects will respond to specific tags from other cards
     self.effectsEOT = o.effectsEOT or {} --All end of turn effects stored as a table
     self.minions = o.minions or {} --List of all minions the player has
 
@@ -39,7 +40,6 @@ function cardPlayer:init(o) --Intitialise an instance of the card class
     self.selectedOpponent = o.selectedOpponent or 1 --The index of the player thats being targeted and rendered
 
     self.cardQueue = {} --Lists all the cards that will play once the player has confirmed their turn
-    self.effects = o.effects or {} --Table listing all effects. Effects will respond to specific tags from other cards
     self.cardsPlayed = o.cardsPlayed or 0 --count how many cards played on a given turn
     self.maxCardsPlayed = o.maxCardsPlayed or 10 --max num allowed. Set to 10 for testing
 

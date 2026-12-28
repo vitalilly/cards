@@ -14,22 +14,34 @@ function card:init(o) --Intitialise an instance of the card class
 
     self.title = o.title or ""
     self.image = o.image or assetManager:getCardArt("Placeholder")
-    self.descriptionText = o.descriptionText or "No Description Available"
+
     self.player = o.player or {} --Descirbes the player to whom this card belongs to.
     self.targets = o.targets or false --Describes whether or not this card needs a target to work
     self.tag = o.tag or 0 --Describes what category this card falls into
     self.tagList = self.tagEnum()
+    self.effectTagList = self.effectEnum()
+    self.effectTags = {} --Which effects will apply to the player playing this
+    self.targetedEffectTags = {} -- Which effects will apply to the player targeted by this card
     self.x = defaultX
     self.y = defaultY
     self.selected = o.selected or false --The card is being hovered over
     self.grabbed = o.grabbed or false --The card is being grabbed
     self.entered = o.entered or false --The card has been placed in the hand correctly
 
-    self.descriptionObj = description:new({text = self.descriptionText}) -- Empty description object that EACH CARD MUST INSTATIATE 
+    self.descriptionObj = description:new({text = o.descriptionText or "No Description Available"}) -- Empty description object that EACH CARD MUST INSTATIATE 
+    --Could be an idea to bypass the creation of these further description objects if a description isnt given but this is a level of optimisation that isnt needed
+    --And making these objects anyway could help with debug.
+    self.SOTTextObj = description:new({text = o.SOTText or "No Start of Turn Effect Description Available"})
+    self.EffectTextObj = description:new({text = o.effectText or "No Effect Description Available"})
+    self.EOTTextObj = description:new({text = o.EOTText or "No End of Turn Effect Description Available"})
 end
 
 function card.tagEnum()
     return {None = 0, Attack = 1, Defend = 2, Minion = 3,Modifier = 4}
+end
+
+function card.effectEnum()
+    return {None = 0, SOT = 1 , effect = 2, EOT = 3}
 end
 
 function card:resetPosition()
@@ -52,6 +64,50 @@ end
 
 function card:playTarget(target)
     print(self.title .."This card should have this as an implementation")
+end
+
+function card:assignEffectsSelf()
+    self:assignEffects(self.player,self.effectTags)
+end
+
+function card:assignEffectsTargeted(target)
+    self:assignEffects(target,self.targetedEffectTags)
+end
+
+function card:assignEffects(player, tags)
+    if self.contains(tags.effectTags,self.effectTagList.SOT) then
+        table.insert(player.effectsSOT,self)
+    end
+
+    if self.contains(tags.effectTags,self.effectTagList.effect) then
+        table.insert(player.effects,self)
+    end
+
+    if self.contains(tags.effectTags,self.effectTagList.EOT) then
+        table.insert(player.effectsEOT,self)
+    end
+end
+
+function card:eliminateEffectsSelf()
+    self:EliminateEffects(self.player)
+end
+
+function card:eliminateEffectsTargeted(target)
+    self:EliminateEffects(target)
+end
+
+function card:eliminateEffects(player)
+    if self.contains(self.effectTags,self.effectTagList.SOT) then
+        self:removeFrom(player.effectsSOT)
+    end
+
+    if self.contains(self.effectTags,self.effectTagList.effect) then
+        self:removeFrom(player.effects)
+    end
+
+    if self.contains(self.effectTags,self.effectTagList.EOT) then
+        self:removeFrom(player.effectsEOT)
+    end
 end
 
 function card:effect(list)

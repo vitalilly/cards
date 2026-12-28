@@ -5,6 +5,8 @@ local crusader = minion:extend()
 function crusader:init(o)
     o = o or {}
     o.descriptionText = "Summon a minion with 3 health. Whenever you play an attack card, gain 1 additional damage."
+    o.effectText = "A minion is granting 'whenever you play an attack card, gain 1 additional damage.'"
+    o.minionText = "Whenever you play an attack card, gain 1 additional damage."
     minion.init(self,o)
 
     self.title = "Summon Crusader"

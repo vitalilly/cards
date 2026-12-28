@@ -83,7 +83,11 @@ end
 function page:drawDescription()
     for i, v in ipairs(self.cards) do
         if v.selected then
-            v.descriptionObj:draw(100)
+            if self.minions then
+                v.minionText:draw(100)
+            else
+                v.descriptionObj:draw(100)
+            end
             return
         end
     end

@@ -5,6 +5,8 @@ local follower = minion:extend()
 function follower:init(o)
     o = o or {}
     o.descriptionText = "Summon a minion with 1 health. Play an additional card each turn after this one."
+    o.minionText = "Gain +1 card play at the start of each turn."
+    o.SOTText = "A minion is granting 'Gain +1 card play' at the start of each turn."
     minion.init(self,o)
 
     self.title = "Summon Follower"

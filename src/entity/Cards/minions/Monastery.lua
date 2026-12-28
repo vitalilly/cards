@@ -5,6 +5,8 @@ local monastery = minion:extend()
 function monastery:init(o)
     o = o or {}
     o.descriptionText = "Summon a minion with 2 health. Draw an additional card each turn after this one."
+    o.minionText = "Draw an additional card at the start of each turn."
+    o.SOTText = "A minion is granting 'Draw an additional card'"
     minion.init(self,o)
 
     self.targets = false

@@ -5,17 +5,19 @@ local bloodFrenzy = card:extend()
 function bloodFrenzy:init(o)
     o = o or {}
     o.descriptionText = "Deal 2 damage to a target player. Gain 2 additional damage until end of turn."
+    o.effectText = "All attack cards deal 2 additional damage until end of turn."
+    o.EOTText = "Remove this effect."
     card.init(self,o)
 
     self.title = "Blood Frenzy"
     self.targets = true
     self.tag = self.tagList.Attack
+    self.effectTags = {self.effectTagList.effect,self.effectTagList.EOT}
 end
 
 function bloodFrenzy:playTarget(target) --Deal 2 damage to target player
     self:damage(2,target)
-    table.insert(self.player.effectsEOT,self)
-    table.insert(self.player.effects,self)
+    self:assignEffectsSelf()
 end
 
 function bloodFrenzy:effect(tuple) --Additional damage from attack cards
@@ -27,8 +29,7 @@ function bloodFrenzy:effect(tuple) --Additional damage from attack cards
 end
 
 function bloodFrenzy:EOT()
-    self:removeFrom(self.player.effects)
-    self:removeFrom(self.player.effectsEOT)
+    self:eliminateEffectsSelf()
 end
 
 return bloodFrenzy

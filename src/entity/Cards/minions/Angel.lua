@@ -5,6 +5,8 @@ local angel = minion:extend()
 function angel:init(o)
     o = o or {}
     o.descriptionText = "Summon a minion with 2 health. Whenever you play a block card, gain 1 additional block."
+    o.minionText = "Whenever you play a block card, gain 1 additional block."
+    o.effectText = "A minion is granting 'whenever you play a block card, gain 1 additional block.'"
     minion.init(self,o)
 
     self.title = "Summon Angel"
@@ -24,7 +26,7 @@ end
 function angel:effect(tuple) --Additional block from block cards
     local card = tuple.Card
     if card.tag == self.tagList.Defend then
-        self.player.currentBlock = self.player.currentBlock + 1 
+        self.player.currentBlock = self.player.currentBlock + 1
     end
 end
 
