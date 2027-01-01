@@ -12,17 +12,17 @@ local layers = {
 
 local S = SceneBuilder()
 
-function S:addGallery(cards,YesMinions)
-    self:addObjectAs('gallery',{script = 'entity.Gallery', arguments = {
+function S:addGallery(cards,type)
+    self:addObjectAs('gallery',{script = 'entity.gallery', arguments = {
         scene = S.scene,
         z = layers.card,
         cards = cards,
-        minions = YesMinions
+        type = type
     }})
 end
 
-function S:buildGallery(cards,YesMinions) --Number of players to create
-    self:addGallery(cards,YesMinions)
+function S:buildGallery(cards,type) --Number of players to create
+    self:addGallery(cards,type)
     return self:build()
 end
 

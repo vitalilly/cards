@@ -9,6 +9,8 @@
  local Signal = require 'lib.signal'
 
  local assetManager = require 'core.assetmanager'
+ local gallery = require 'src.entity.gallery'
+ local enums = require 'utils.enums'
 
  local UIManager = {}
 
@@ -102,7 +104,7 @@ function(player,view)
     input('clicked',function()
         player:undrawButtons()
         local cards = player.deck.cards
-        Signal.emit('SwitchToGallery',cards,false) --Switch to the gallery scene and pass the cards to it
+        Signal.emit('SwitchToGallery',cards,enums.galleryTypes().Cards) --Switch to the gallery scene and pass the cards to it
         Signal.emit('drawGalleryButtons')
     end)
 
@@ -119,7 +121,7 @@ function(player,view)
     input('clicked',function()
         player:undrawButtons()
         local cards = player.deck.discardPile
-        Signal.emit('SwitchToGallery',cards,false) --Switch to the gallery scene and pass the cards to it
+        Signal.emit('SwitchToGallery',cards,enums.galleryTypes().Cards) --Switch to the gallery scene and pass the cards to it
         Signal.emit('drawGalleryButtons')
     end)
 
@@ -136,7 +138,7 @@ ownMinions = helium(
     input('clicked', function()
         player:undrawButtons()
         local cards = player.minions
-        Signal.emit('SwitchToGallery', cards,true)
+        Signal.emit('SwitchToGallery', cards, enums.galleryTypes().Minions)
         Signal.emit('drawGalleryButtons')
     end)
 
@@ -153,7 +155,7 @@ theirMinions = helium(
     input('clicked', function()
         player:undrawButtons()
         local cards = player:getCurrentOpponent().minions
-        Signal.emit('SwitchToGallery', cards,true)
+        Signal.emit('SwitchToGallery', cards, enums.galleryTypes().Minions)
         Signal.emit('drawGalleryButtons')
     end)
 

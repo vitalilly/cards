@@ -2,6 +2,7 @@ local Entity = require 'core.entity'
 local page = require 'entity.page'
 local conf = require 'conf'
 local Signal = require 'lib.signal'
+local enums = require 'utils.enums'
 
 local gallery = Entity:extend()
 
@@ -14,7 +15,7 @@ function gallery:init(o)
     Entity.init(self,o)
 
     self.cards = o.cards or {}
-    self.minions = o.minions or false --Whether or not this gallery is for displaying minions
+    self.type = o.type or enums.galleryTypes.Cards --What type of gallery this is. 1 = Cards, 2 = Minions, 3 = SOT, 4 = Effect, 5 = EOT
 
     if next(self.cards) ~= nil then --Incase its empty
         table.sort(self.cards,function(a,b) --sort the cards so the order is lost and so that the number of copies is obvious.
@@ -22,7 +23,7 @@ function gallery:init(o)
         end)
         self.book = self:createBook() --Books are made up of pages
     else
-        self.book = {[1] = page:new({cards = {}, minions = self.minions})} --If there are no cards then just make a blank page
+        self.book = {[1] = page:new({cards = {}, type = self.type})} --If there are no cards then just make a blank page
     end
 
     self.selectedPage = 1
@@ -58,7 +59,7 @@ function gallery:createBook()
             table.insert(cards,self.cards[counter])
             counter = counter + 1
         end
-        local currentPage = page:new({cards = cards, minions = self.minions})
+        local currentPage = page:new({cards = cards, type = self.type})
         table.insert(book,currentPage) --Save it to our book
     end
     return book

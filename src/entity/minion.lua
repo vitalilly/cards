@@ -2,6 +2,7 @@ local Card = require 'entity.card'
 local assetmanager = require 'core.assetmanager'
 local label = require 'entity.label'
 local description = require 'entity.description'
+local enums = require 'utils.enums'
 
 local maxMinions = 5
 local minion = Card:extend()
@@ -13,24 +14,16 @@ function minion:init(o) --Intitialise an instance of the card class
     self.health = o.health or 0
     self.minionArt = o.minionArt or assetmanager.minionArt["Placeholder"]
     self.image = o.image or assetmanager:getCardArt("MinionPlaceholder") --TODO Redundant should be removed but helps to have different placeholder art for now
+    self.tag = enums.tagEnum().Minion
 
     self.label = label:new({text = self.health})
 
-    self.minionText = description:new({text = o.descriptionText or "No Description Available"})
-
-    table.insert(self.effectTags,self.effectTagList.None) --Default to no effect
+    self.minionText = description:new({text = o.minionText or "No Description Available"})
 end
 
 
 
-function minion.contains(table,elements)
-    for i = 1, #table, 1 do
-        if table[i] == elements then
-            return true
-        end
-    end
-    return false
-end
+
 
 function minion:play()
     print(self.title .. " this card should have a play implementation")

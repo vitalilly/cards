@@ -1,20 +1,20 @@
 local minion = require 'entity.minion'
+local enums = require 'utils.enums'
 
 local monastery = minion:extend()
 
 function monastery:init(o)
     o = o or {}
-    o.descriptionText = "Summon a minion with 2 health. Draw an additional card each turn after this one."
-    o.minionText = "Draw an additional card at the start of each turn."
+    o.title = "Summon Monastery"
+    o.descriptionText = "A minion with 2 health. Draw an additional card each turn after this one."
+    o.minionText = "Monastery@Draw an additional card at the start of each turn."
     o.SOTText = "A minion is granting 'Draw an additional card'"
     minion.init(self,o)
 
     self.targets = false
-    self.tag = self.tagList.Minion
     self.health = 2
 
-    self.effectTags = {}
-    table.insert(self.effectTags,self.effectTagList.SOT)
+    self.effectTags = {enums.effectEnum().SOT}
 end
 
 function monastery:play()
@@ -22,7 +22,7 @@ function monastery:play()
 end
 
 function monastery:SOT()
-    self.player.hand.drawCards(1)
+    self.player.hand:drawCards(1)
 end
 
 function monastery:death()

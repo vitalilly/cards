@@ -22,13 +22,24 @@ end
 function description:createLines()
     local output = {}
     local aLabel
-    local subString
+    local subString = nil
     local currentIndex = 1
+    local newLineDex
 
     local reverseSpaceDex
     local spaceDex
 
     while true do
+
+        subString = string.sub(self.text,currentIndex, currentIndex + charactersPerLine)
+        newLineDex = string.find(subString or self.text,"@") --@ is the new line character
+
+        if newLineDex then --If there is a new line character in the substring then we need to split the string at that point
+            subString = string.sub(subString or self.text,1,newLineDex - 1) --subString now ends exactly at the end of the last word that will fit
+            currentIndex = currentIndex + newLineDex
+            goto NewLine
+        end
+        --Terminate when theres no more new line characters and finish up the last line
         if #self.text < currentIndex + charactersPerLine then --if the remaining text is less than the number of characters per line then we can just add the rest of the text to the last label and return the output
             subString = string.sub(self.text,currentIndex,#self.text)
             aLabel = label:new({text = subString})
@@ -36,16 +47,15 @@ function description:createLines()
             return output
         end
 
-        subString = string.sub(self.text,currentIndex, currentIndex + charactersPerLine)
-
+        --Space concious new line.
         reverseSpaceDex = string.find(string.reverse(subString)," ")--Obtain the last space
         spaceDex = string.len(subString) - reverseSpaceDex
 
         subString = string.sub(subString,1, spaceDex) --subString now ends exactly at the end of the last word that will fit
-
         currentIndex = currentIndex + spaceDex + 1
-        aLabel = label:new({text = subString})
 
+        ::NewLine::
+        aLabel = label:new({text = subString})
         table.insert(output,aLabel)
     end
 end

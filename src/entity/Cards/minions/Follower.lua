@@ -1,21 +1,20 @@
 local minion = require 'entity.minion'
+local enums = require 'utils.enums'
 
 local follower = minion:extend()
 
 function follower:init(o)
     o = o or {}
-    o.descriptionText = "Summon a minion with 1 health. Play an additional card each turn after this one."
-    o.minionText = "Gain +1 card play at the start of each turn."
+    o.title = "Summon Follower"
+    o.descriptionText = "A minion with 1 health. Play an additional card each turn after this one."
+    o.minionText = "Follower@Gain +1 card play at the start of each turn."
     o.SOTText = "A minion is granting 'Gain +1 card play' at the start of each turn."
     minion.init(self,o)
 
-    self.title = "Summon Follower"
     self.targets = false
-    self.tag = self.tagList.Minion
     self.health = 1
 
-    self.effectTags = {}
-    table.insert(self.effectTags,self.effectTagList.SOT)
+    self.effectTags = {enums.effectEnum().SOT}
 end
 
 function follower:play()

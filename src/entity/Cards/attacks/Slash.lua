@@ -1,17 +1,18 @@
 local card = require 'entity.card'
+local enums = require 'utils.enums'
 
 local slash = card:extend()
 local assetManager = require 'core.assetmanager'
 
 function slash:init(o)
     o = o or {}
+    o.title = "Slash"
     o.descriptionText = "Deal 4 damage to a target player."
     card.init(self,o)
 
-    self.title = "Slash"
     self.targets = true
     self.image = assetManager:getCardArt("Slash")
-    self.tag = self.tagList.Attack
+    self.tag = enums.tagEnum().Attack
 end
 
 function slash:playTarget(target) --Deal 4 damage to target player

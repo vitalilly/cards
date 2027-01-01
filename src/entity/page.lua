@@ -1,6 +1,7 @@
 local config = require 'conf'
 local Entity = require 'core.entity'
 local Hitbox = require 'entity.hitbox'
+local enums = require 'utils.enums'
 
 
 local hitboxBuffer = 5 --Extra space around the card
@@ -39,7 +40,7 @@ function page:init(o)
     Entity.init(self,o)
 
     self.cards = o.cards or {}
-    self.minions = o.minions or false --Whether or not this page is for displaying minions
+    self.type = o.type or 1 --What type of page this is. 1 = Cards, 2 = Minions, 3 = SOT, 4 = Effect, 5 = EOT
     self.hitboxes = self:createHitboxes() --Create the hitboxes for each card in the page
 end
 
@@ -48,7 +49,7 @@ function page:createHitboxes()
     local hitbox = {}
     local coords = nil
     for i = 1, #self.cards, 1 do
-        if self.minions then
+        if self.type == enums.galleryTypes().Minions then
             coords = grid[i + collumns] --The minions are drawn starting at the second row of the grid so we need to offset the index by the number of collumns
             hitbox = Hitbox:new({x = coords.x + 25 - hitboxBuffer, y = coords.y - hitboxBuffer, width = minionWidthHitbox, height = minionHeightHitbox})
         else
@@ -68,11 +69,11 @@ function page:draw()
     for i = 1, #self.cards, 1 do
         local card = self.cards[i]
         local coords = nil
-        if self.minions then
-            coords = grid[i + collumns]
+        if self.type == enums.galleryTypes().Minions then
+            coords = grid[i + collumns] -- Middle row only
             card:drawMinion(coords.x + 25,coords.y)        
         else
-            coords = grid[i] -- Middle row only
+            coords = grid[i] 
             card:drawAt(coords.x,coords.y)
         end
     end
@@ -81,13 +82,17 @@ function page:draw()
 end
 
 function page:drawDescription()
+    local verticalOffset = 100 --How far down the description text is drawn from the top of the screen
     for i, v in ipairs(self.cards) do
         if v.selected then
-            if self.minions then
-                v.minionText:draw(100)
-            else
-                v.descriptionObj:draw(100)
-            end
+            local descriptions = --Turn an if else chain into a table lookup. Honestly wish lua had switch statements but this works the same.
+            {[enums.galleryTypes().Cards] = v.descriptionObj,
+            [enums.galleryTypes().Minions] = v.minionText,
+            [enums.galleryTypes().SOT] = v.SOTTextObj,
+            [enums.galleryTypes().Effect] = v.effectTextObj,
+            [enums.galleryTypes().EOT] = v.EOTTextObj}
+
+            descriptions[self.type]:draw(verticalOffset)
             return
         end
     end

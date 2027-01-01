@@ -4,15 +4,16 @@ local globals = require 'globals'
 local assetManager = require 'core.assetmanager'
 
 local turnManager = Entity:extend()
+local MaxCards = 3
 
 function turnManager:init(o)
     o = o or {}
     Entity.init(self,o)
-   
+
     self.numPlayers = o.numPlayers or 4
     self.players = self:makePlayers()
     self.cardQueue = {}
-
+    self.maxCardsPlayed = 1
     self:startPhase()
 end
 
@@ -40,6 +41,7 @@ function turnManager:populateOpponents(playerList) --Assuming every other player
 end
 
 function turnManager:startPhase()
+    --self:incrementPlayableCardsPerTurn() This is commented out at the moment to allow testing of many cards at a time. 
     for _,v in ipairs(self.players) do
         v:startTurn()
         v.playOver = self:makePlayersPass(v,1)
@@ -85,6 +87,16 @@ function turnManager:executeCards()
             end
             self.players[i]:checkForEffects(v) --Get the player that this queue is associated with and check out their effects
         end
+    end
+end
+
+function turnManager:incrementPlayableCardsPerTurn() --increments cards playable every round until the limit of 3 is reached. Also updates all players to agree with this number.
+    if self.maxCardsPlayed < MaxCards then
+        self.maxCardsPlayed = self.maxCardsPlayed + 1
+    end
+
+    for _,v in ipairs(self.players) do
+        v.maxCardsPlayed = self.maxCardsPlayed
     end
 end
 

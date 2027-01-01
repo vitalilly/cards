@@ -1,17 +1,18 @@
 local card = require 'entity.card'
+local enums = require 'utils.enums'
 
 local ProtectorOfFaith = card:extend()
 
 function ProtectorOfFaith:init(o)
     card.init(self,o)
+    o.title = "Protector Of The Faith"
     o.descriptionText = "At the start of each turn all your minions gain 1 health."
     o.SOTText = "All your minions gain 1 health."
     o = o or {}
-    
-    self.title = "Protector Of The Faith"
+
     self.targets = false
-    self.tag = self.tagList.Modifier
-    self.effectTags = {self.effectTagList.SOT}
+    self.tag = enums.tagEnum().Modifier
+    self.effectTags = {enums.effectEnum().SOT}
 end
 
 function ProtectorOfFaith:play()
